@@ -51,30 +51,33 @@ a{color:inherit}
 .sec{padding-block:clamp(80px,12vw,160px)}
 .lead{color:var(--dim);font-size:clamp(18px,1.8vw,21px);max-width:34em;margin-top:18px}
 
-nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(6vw,16px);background:#000c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;transition:transform .4s}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px max(6vw,16px);background:#000c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;transition:transform .4s}
 nav a{text-decoration:none;color:#d9dadc}nav a:hover{color:#fff}
 nav .l{display:flex;gap:22px;align-items:center}
-nav .lang{border:1px solid #ffffff40;padding:4px 10px}
+nav .lang{border:1px solid #ffffff60;padding:10px 14px}
+nav a{min-height:44px;display:inline-flex;align-items:center}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;background:#fff;color:#000;padding:10px 16px}.skip:focus{top:12px}
 @media(max-width:760px){nav .l a:not(.lang){display:none}}
 
 .shot{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
 .shot>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
-.shot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,#000000f2)}
+.shot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 22%,#000000c7 50%,#000 86%)}
+.shot .t{text-shadow:0 1px 14px #000c}
 .shot .t{padding-block:0 clamp(48px,10vh,110px);width:100%}
 
 #top{align-items:center}
 #top::after{background:linear-gradient(90deg,#000 0,#0000 55%)}
 #top>img{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
-#top small{color:var(--dim);font-size:16px;display:block;margin-bottom:14px}
-#top h1{font-size:clamp(56px,10vw,140px)}
+#top small{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}
+#top h1{font-size:clamp(52px,8.5vw,128px)}
 #top p{font-size:clamp(18px,2vw,24px);color:#d9dadc;margin-top:18px;max-width:22em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #ffffffb0;text-decoration:none;font-size:15px;transition:background .25s,color .25s}
 .cta a:hover{background:#fff;color:#000}
 .cta a:first-child{background:#fff;color:#000}
-@media(min-width:701px){#top>img{left:auto;width:72%}}
-@media(max-width:700px){#top{align-items:end}#top::after{background:linear-gradient(transparent 30%,#000 82%)}}
+@media(min-width:1200px){#top>img{left:auto;width:66%}#top .wrap>*{max-width:44%}}
+@media(max-width:1199px){#top{align-items:end}#top>img{inset:0 0 auto 0;height:62%;object-position:62% 45%;animation:none}#top::after{background:linear-gradient(transparent 30%,#000 58%)}}
 
 .intro p.big{font-size:clamp(28px,3.6vw,46px);font-weight:300;line-height:1.2;max-width:24em}
 .intro p.big span{color:var(--dim)}
@@ -82,11 +85,13 @@ nav .lang{border:1px solid #ffffff40;padding:4px 10px}
 .nums b{display:block;font-weight:300;font-size:clamp(44px,5vw,68px);line-height:1;white-space:nowrap}
 .nums span{display:block;color:var(--dim);font-size:15px;margin-top:10px;max-width:16em}
 
-.raptor{width:100%;max-width:900px;margin:clamp(40px,6vw,72px) auto 8px;display:block}
-.raptor text{fill:var(--dim);font:15px Barlow,sans-serif}
-.fl{transform-origin:0 256px;animation:fl .12s ease-in-out infinite alternate}
-@keyframes fl{from{transform:scaleY(.94)}to{transform:scaleY(1.04)}}
-.its{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:1px solid var(--line)}
+.its{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;margin-top:clamp(40px,6vw,72px)}
+.its figure{margin:0 0 24px;overflow:hidden}
+.its figure img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s ease}
+.its article:hover figure img{transform:scale(1.04)}
+.its figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.its figcaption small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.its figcaption a{color:var(--dim)}
 .its article{padding:28px 28px 32px 0;border-bottom:1px solid var(--line)}
 .its article+article{padding-left:28px;border-left:1px solid var(--line)}
 .its i,.nx i{font-style:normal;color:var(--dim);font-size:15px}
@@ -119,7 +124,7 @@ li:last-child time,li:last-child h3{color:var(--hot)}
 
 #ignicion>img{object-position:50% 65%}
 #ignicion .wrap>*{max-width:760px}
-#ignicion small{color:var(--hot);font-size:16px;display:block}
+#ignicion small{color:#ffb39b;font-size:16px;display:block}
 #ignicion h2{font-size:clamp(40px,6vw,80px);margin:10px 0 20px}
 #ignicion p{font-size:clamp(18px,1.8vw,21px);color:#e2e3e5;max-width:32em}
 
@@ -140,14 +145,14 @@ li:last-child time,li:last-child h3{color:var(--hot)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:36px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 footer a{text-decoration:none}
 
-.js .rv{opacity:.25;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.js .rv{opacity:.45;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#top>img,.fl{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#top>img{animation:none}.its figure img{transition:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
+<a class="skip" href="#contenido">Skip to content</a>
 <nav aria-label="Sections"><a href="#top">Simón Levy</a><div class="l"><a href="#iteraciones">Iterations</a><a href="#proyectos">Projects</a><a href="#mision">Mission</a><a href="#contacto">Contact</a><a class="lang" href="../" hreflang="es" lang="es" title="Español">ES</a></div></nav>
 
 <header class="shot" id="top">
@@ -160,7 +165,7 @@ footer a{text-decoration:none}
   </div></div>
 </header>
 
-<main>
+<main id="contenido">
 <section class="intro sec pad" aria-label="Iterations">
   <div class="wrap">
     <p class="big rv">Thirteen years taking ideas to production, eight building software products. <span>Today AI runs through my whole cycle: from discovery to testing, from analysis to decision.</span></p>
@@ -171,9 +176,8 @@ footer a{text-decoration:none}
 <section class="sec pad" id="iteraciones">
   <div class="wrap">
     <h2 class="rv">Three versions of the same engine</h2>
-    <p class="lead rv">The best engines don’t win by adding parts, but by removing them. That has been my career: each version simpler, more integrated and with more thrust.</p>
-    <svg class="raptor" viewBox="0 0 760 440" role="img" aria-label="Three engines drawn left to right, each with fewer parts than the last"><defs><linearGradient id="bell" x1="0" x2="1"><stop offset="0" stop-color="#6f757c"/><stop offset=".45" stop-color="#f2f3f4"/><stop offset="1" stop-color="#8d9399"/></linearGradient><linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9ec8ff"/><stop offset="1" stop-color="#3b7bff" stop-opacity="0"/></linearGradient></defs><g transform="translate(130 0)"><rect x="-34" y="20" width="68" height="70" rx="6" fill="#d9dbde"/><path d="M-26 90 L26 90 L58 250 Q0 262 -58 250 Z" fill="url(#bell)"/><path d="M-26 90 L-58 250 Q-50 252 -44 253 L-18 90Z" fill="#000" opacity=".25"/><g class="fl"><path d="M-50 256 Q0 268 50 256 Q30 330 0 380 Q-30 330 -50 256Z" fill="url(#flame)"/></g><path d="M30 36 C70 42, 74 78, 23.2 122.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 36 C-70 42, -74 78, -23.2 122.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 45 C79 51, 83 87, 26.8 135.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 45 C-79 51, -83 87, -26.8 135.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 54 C88 60, 92 96, 30.4 149.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 54 C-88 60, -92 96, -30.4 149.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 63 C97 69, 101 105, 34.0 162.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 63 C-97 69, -101 105, -34.0 162.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 72 C106 78, 110 114, 37.6 176.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 72 C-106 78, -110 114, -37.6 176.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><circle cx="-24" cy="36" r="3.4" fill="#5b6066"/><circle cx="-14" cy="36" r="3.4" fill="#5b6066"/><circle cx="-4" cy="36" r="3.4" fill="#5b6066"/><circle cx="6" cy="36" r="3.4" fill="#5b6066"/><circle cx="16" cy="36" r="3.4" fill="#5b6066"/><circle cx="26" cy="36" r="3.4" fill="#5b6066"/><text x="0" y="420" text-anchor="middle">v1</text></g><g transform="translate(380 0)"><rect x="-34" y="20" width="68" height="70" rx="6" fill="#d9dbde"/><path d="M-26 90 L26 90 L58 250 Q0 262 -58 250 Z" fill="url(#bell)"/><path d="M-26 90 L-58 250 Q-50 252 -44 253 L-18 90Z" fill="#000" opacity=".25"/><g class="fl"><path d="M-50 256 Q0 268 50 256 Q30 330 0 380 Q-30 330 -50 256Z" fill="url(#flame)"/></g><path d="M30 36 C70 42, 74 78, 23.2 122.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 36 C-70 42, -74 78, -23.2 122.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 45 C79 51, 83 87, 26.8 135.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M-30 45 C-79 51, -83 87, -26.8 135.5" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><path d="M30 54 C88 60, 92 96, 30.4 149.0" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><circle cx="-24" cy="36" r="3.4" fill="#5b6066"/><circle cx="-14" cy="36" r="3.4" fill="#5b6066"/><circle cx="-4" cy="36" r="3.4" fill="#5b6066"/><circle cx="6" cy="36" r="3.4" fill="#5b6066"/><circle cx="16" cy="36" r="3.4" fill="#5b6066"/><text x="0" y="420" text-anchor="middle">v2</text></g><g transform="translate(630 0)"><rect x="-34" y="20" width="68" height="70" rx="6" fill="#d9dbde"/><path d="M-26 90 L26 90 L58 250 Q0 262 -58 250 Z" fill="url(#bell)"/><path d="M-26 90 L-58 250 Q-50 252 -44 253 L-18 90Z" fill="#000" opacity=".25"/><g class="fl"><path d="M-50 256 Q0 268 50 256 Q30 330 0 380 Q-30 330 -50 256Z" fill="url(#flame)"/></g><text x="0" y="420" text-anchor="middle">v3</text></g></svg>
-    <div class="its"><article class="rv"><i>v1 · 2013 – 2022</i><h3>Built by hand</h3><p>A portfolio of 180+ projects and three co-founded companies: telemedicine, real-estate investment and digital company formation. Many parts and a lot of effort per result.</p><strong>Company formation cut from 1 month to 7 days</strong></article><article class="rv"><i>v2 · 2022 – 2025</i><h3>Products that decide</h3><p>From launching projects to designing systems: a credit decision engine with automated identity and document checks.</p><strong>From 2 hours to under 10 minutes per decision</strong></article><article class="rv"><i>v3 · 2025 –</i><h3>AI-native</h3><p>AI inside the whole product cycle and agents doing real work. Fewer parts, more thrust.</p><strong>~10× what we shipped two years ago</strong></article></div>
+    <p class="lead rv">SpaceX’s Raptor went from a test that barely lit to 33 engines integrated into one system. My career has followed the same curve: ignite, master complexity, integrate.</p>
+    <div class="its"><article class="rv"><figure><img src="../img/raptor-2016.jpg" alt="First firing of a Raptor engine on a test stand at night, with a pink and orange flame" width="800" height="1000" loading="lazy"><figcaption>2016 · First firing. It works, barely. <small>SpaceX, CC0</small></figcaption></figure><i>v1 · 2013 – 2022</i><h3>Built by hand</h3><p>A portfolio of 180+ projects and three co-founded companies: telemedicine, real-estate investment and digital company formation. Many parts and a lot of effort per result.</p><strong>Company formation cut from 1 month to 7 days</strong></article><article class="rv"><figure><img src="../img/raptor-1.jpg" alt="Close-up of a first-generation Raptor engine covered in exposed cables, pipes and sensors" width="800" height="1000" loading="lazy"><figcaption>2020 · Raptor 1. Powerful, with every part exposed. <small><a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped</small></figcaption></figure><i>v2 · 2022 – 2025</i><h3>Products that decide</h3><p>From launching projects to designing systems: a credit decision engine with automated identity and document checks.</p><strong>From 2 hours to under 10 minutes per decision</strong></article><article class="rv"><figure><img src="../img/raptor-3.jpg" alt="Base of a Super Heavy booster with its 33 engines integrated under one clean structure" width="800" height="1000" loading="lazy"><figcaption>2026 · Raptor 3. 33 engines integrated into one system. <small>SpaceX, via NASA</small></figcaption></figure><i>v3 · 2025 –</i><h3>AI-native</h3><p>AI inside the whole product cycle and agents doing real work. Fewer parts, more thrust.</p><strong>~10× what we shipped two years ago</strong></article></div>
   </div>
 </section>
 

@@ -28,7 +28,7 @@ ES = dict(
           ("−50%", "de first-payment default al año, junto con Data y Riesgos"),
           ("3", "empresas digitales cofundadas")],
     it_h="Tres versiones del mismo motor",
-    it_p="Los mejores motores no ganan sumando piezas, sino quitándolas. Mi carrera ha sido eso: cada versión más simple, más integrada y con más empuje.",
+    it_p="El Raptor de SpaceX pasó de una prueba que apenas encendía a 33 motores integrados en un solo sistema. Mi carrera ha seguido la misma curva: encender, dominar la complejidad e integrar.",
     its=[("v1 · 2013 – 2022", "Construir a mano", "Un portafolio de más de 180 proyectos y tres empresas cofundadas: telemedicina, inversión inmobiliaria y creación de empresas digital. Muchas piezas y mucho esfuerzo por cada resultado.", "De 1 mes a 7 días para crear una empresa"),
          ("v2 · 2022 – 2025", "Producto que decide", "De lanzar proyectos a diseñar sistemas: un motor de decisión de crédito e identidad y documentos verificados de forma automática.", "De 2 horas a menos de 10 minutos por decisión"),
          ("v3 · 2025 –", "AI-native", "La IA dentro de todo el ciclo de producto y agentes que hacen trabajo real. Menos piezas, más empuje.", "~10× lo que lanzábamos hace dos años")],
@@ -74,6 +74,9 @@ ES = dict(
     end_p="Si construyes producto con IA, en fintech o fuera de ella, hablemos.",
     end_alt="Paneles solares de una estación espacial sobre la curvatura de la Tierra",
     credit="Fotografías: NASA y SpaceX",
+    rimg=[("raptor-2016.jpg","Primer encendido de un motor Raptor en banco de pruebas, de noche, con una llama rosa y naranja","2016 · Primer encendido. Funciona, pero apenas.","SpaceX, CC0"),
+          ("raptor-1.jpg","Motor Raptor de primera generación en primer plano, cubierto de cables, tubos y sensores expuestos","2020 · Raptor 1. Potente, con cada pieza a la vista.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recorte'),
+          ("raptor-3.jpg","Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia","2026 · Raptor 3. 33 motores integrados en un solo sistema.","SpaceX, vía NASA")],
     raptor_alt="Tres motores dibujados de izquierda a derecha, cada uno con menos piezas que el anterior",
     job="Lead Product Manager AI-native",
 )
@@ -92,7 +95,7 @@ EN = dict(
           ("−50%", "first-payment default per year, together with Data and Risk"),
           ("3", "digital companies co-founded")],
     it_h="Three versions of the same engine",
-    it_p="The best engines don’t win by adding parts, but by removing them. That has been my career: each version simpler, more integrated and with more thrust.",
+    it_p="SpaceX’s Raptor went from a test that barely lit to 33 engines integrated into one system. My career has followed the same curve: ignite, master complexity, integrate.",
     its=[("v1 · 2013 – 2022", "Built by hand", "A portfolio of 180+ projects and three co-founded companies: telemedicine, real-estate investment and digital company formation. Many parts and a lot of effort per result.", "Company formation cut from 1 month to 7 days"),
          ("v2 · 2022 – 2025", "Products that decide", "From launching projects to designing systems: a credit decision engine with automated identity and document checks.", "From 2 hours to under 10 minutes per decision"),
          ("v3 · 2025 –", "AI-native", "AI inside the whole product cycle and agents doing real work. Fewer parts, more thrust.", "~10× what we shipped two years ago")],
@@ -138,6 +141,9 @@ EN = dict(
     end_p="If you build products with AI, in fintech or beyond, let’s talk.",
     end_alt="Space station solar arrays over the curve of the Earth",
     credit="Photos: NASA and SpaceX",
+    rimg=[("raptor-2016.jpg","First firing of a Raptor engine on a test stand at night, with a pink and orange flame","2016 · First firing. It works, barely.","SpaceX, CC0"),
+          ("raptor-1.jpg","Close-up of a first-generation Raptor engine covered in exposed cables, pipes and sensors","2020 · Raptor 1. Powerful, with every part exposed.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped'),
+          ("raptor-3.jpg","Base of a Super Heavy booster with its 33 engines integrated under one clean structure","2026 · Raptor 3. 33 engines integrated into one system.","SpaceX, via NASA")],
     raptor_alt="Three engines drawn left to right, each with fewer parts than the last",
     job="AI-native Lead Product Manager",
 )
@@ -186,7 +192,7 @@ def page(t):
     ids = ["iteraciones", "proyectos", "mision", "contacto"]
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t["nav"]))
     nums = "".join(f'<div class="rv"><b>{a}</b><span>{b}</span></div>' for a, b in t["nums"])
-    its = "".join(f'<article class="rv"><i>{k}</i><h3>{h}</h3><p>{p}</p><strong>{r}</strong></article>' for k, h, p, r in t["its"])
+    its = "".join(f'<article class="rv"><figure><img src="{img(ri[0])}" alt="{ri[1]}" width="800" height="1000" loading="lazy"><figcaption>{ri[2]} <small>{ri[3]}</small></figcaption></figure><i>{k}</i><h3>{h}</h3><p>{p}</p><strong>{r}</strong></article>' for (k, h, p, r), ri in zip(t["its"], t["rimg"]))
     prs = "".join(
         f'<article class="rv"><h3>{h}</h3><p class="res">{r}</p><dl><dt>{t["lab"][0]}</dt><dd>{pb}</dd><dt>{t["lab"][1]}</dt><dd>{b}</dd></dl></article>'
         for h, r, pb, b in t["prs"])
@@ -245,30 +251,33 @@ a{{color:inherit}}
 .sec{{padding-block:clamp(80px,12vw,160px)}}
 .lead{{color:var(--dim);font-size:clamp(18px,1.8vw,21px);max-width:34em;margin-top:18px}}
 
-nav{{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(6vw,16px);background:#000c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;transition:transform .4s}}
+nav{{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px max(6vw,16px);background:#000c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;transition:transform .4s}}
 nav a{{text-decoration:none;color:#d9dadc}}nav a:hover{{color:#fff}}
 nav .l{{display:flex;gap:22px;align-items:center}}
-nav .lang{{border:1px solid #ffffff40;padding:4px 10px}}
+nav .lang{{border:1px solid #ffffff60;padding:10px 14px}}
+nav a{{min-height:44px;display:inline-flex;align-items:center}}
+.skip{{position:absolute;left:16px;top:-60px;z-index:9;background:#fff;color:#000;padding:10px 16px}}.skip:focus{{top:12px}}
 @media(max-width:760px){{nav .l a:not(.lang){{display:none}}}}
 
 .shot{{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}}
 .shot>img{{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}}
-.shot::after{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,#000000f2)}}
+.shot::after{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 22%,#000000c7 50%,#000 86%)}}
+.shot .t{{text-shadow:0 1px 14px #000c}}
 .shot .t{{padding-block:0 clamp(48px,10vh,110px);width:100%}}
 
 #top{{align-items:center}}
 #top::after{{background:linear-gradient(90deg,#000 0,#0000 55%)}}
 #top>img{{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}}
 @keyframes drift{{from{{transform:scale(1)}}to{{transform:scale(1.07) translate(-1%,-1%)}}}}
-#top small{{color:var(--dim);font-size:16px;display:block;margin-bottom:14px}}
-#top h1{{font-size:clamp(56px,10vw,140px)}}
+#top small{{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}}
+#top h1{{font-size:clamp(52px,8.5vw,128px)}}
 #top p{{font-size:clamp(18px,2vw,24px);color:#d9dadc;margin-top:18px;max-width:22em}}
 .cta{{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}}
 .cta a{{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #ffffffb0;text-decoration:none;font-size:15px;transition:background .25s,color .25s}}
 .cta a:hover{{background:#fff;color:#000}}
 .cta a:first-child{{background:#fff;color:#000}}
-@media(min-width:701px){{#top>img{{left:auto;width:72%}}}}
-@media(max-width:700px){{#top{{align-items:end}}#top::after{{background:linear-gradient(transparent 30%,#000 82%)}}}}
+@media(min-width:1200px){{#top>img{{left:auto;width:66%}}#top .wrap>*{{max-width:44%}}}}
+@media(max-width:1199px){{#top{{align-items:end}}#top>img{{inset:0 0 auto 0;height:62%;object-position:62% 45%;animation:none}}#top::after{{background:linear-gradient(transparent 30%,#000 58%)}}}}
 
 .intro p.big{{font-size:clamp(28px,3.6vw,46px);font-weight:300;line-height:1.2;max-width:24em}}
 .intro p.big span{{color:var(--dim)}}
@@ -276,11 +285,13 @@ nav .lang{{border:1px solid #ffffff40;padding:4px 10px}}
 .nums b{{display:block;font-weight:300;font-size:clamp(44px,5vw,68px);line-height:1;white-space:nowrap}}
 .nums span{{display:block;color:var(--dim);font-size:15px;margin-top:10px;max-width:16em}}
 
-.raptor{{width:100%;max-width:900px;margin:clamp(40px,6vw,72px) auto 8px;display:block}}
-.raptor text{{fill:var(--dim);font:15px Barlow,sans-serif}}
-.fl{{transform-origin:0 256px;animation:fl .12s ease-in-out infinite alternate}}
-@keyframes fl{{from{{transform:scaleY(.94)}}to{{transform:scaleY(1.04)}}}}
-.its{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:1px solid var(--line)}}
+.its{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;margin-top:clamp(40px,6vw,72px)}}
+.its figure{{margin:0 0 24px;overflow:hidden}}
+.its figure img{{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s ease}}
+.its article:hover figure img{{transform:scale(1.04)}}
+.its figcaption{{font-size:15px;color:var(--soft);margin-top:10px}}
+.its figcaption small{{display:block;font-size:13px;color:var(--dim);margin-top:2px}}
+.its figcaption a{{color:var(--dim)}}
 .its article{{padding:28px 28px 32px 0;border-bottom:1px solid var(--line)}}
 .its article+article{{padding-left:28px;border-left:1px solid var(--line)}}
 .its i,.nx i{{font-style:normal;color:var(--dim);font-size:15px}}
@@ -313,7 +324,7 @@ li:last-child time,li:last-child h3{{color:var(--hot)}}
 
 #ignicion>img{{object-position:50% 65%}}
 #ignicion .wrap>*{{max-width:760px}}
-#ignicion small{{color:var(--hot);font-size:16px;display:block}}
+#ignicion small{{color:#ffb39b;font-size:16px;display:block}}
 #ignicion h2{{font-size:clamp(40px,6vw,80px);margin:10px 0 20px}}
 #ignicion p{{font-size:clamp(18px,1.8vw,21px);color:#e2e3e5;max-width:32em}}
 
@@ -334,14 +345,14 @@ li:last-child time,li:last-child h3{{color:var(--hot)}}
 footer{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:36px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}}
 footer a{{text-decoration:none}}
 
-.js .rv{{opacity:.25;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}}
+.js .rv{{opacity:.45;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}}
 .js .rv.in{{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}#top>img,.fl{{animation:none}}.js .rv{{opacity:1;transform:none;transition:none}}}}
+@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}#top>img{{animation:none}}.its figure img{{transition:none}}.js .rv{{opacity:1;transform:none;transition:none}}}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
+<a class="skip" href="#contenido">{'Saltar al contenido' if t['lang']=='es' else 'Skip to content'}</a>
 <nav aria-label="{'Secciones' if t['lang']=='es' else 'Sections'}"><a href="#top">Simón Levy</a><div class="l">{nav}<a class="lang" href="{'en/' if t['lang']=='es' else '../'}" hreflang="{ 'en' if t['lang']=='es' else 'es'}" lang="{ 'en' if t['lang']=='es' else 'es'}" title="{t['other_name']}">{t['other_label']}</a></div></nav>
 
 <header class="shot" id="top">
@@ -354,7 +365,7 @@ footer a{{text-decoration:none}}
   </div></div>
 </header>
 
-<main>
+<main id="contenido">
 <section class="intro sec pad" aria-label="{t['nav'][0]}">
   <div class="wrap">
     <p class="big rv">{t['intro']}</p>
@@ -366,7 +377,6 @@ footer a{{text-decoration:none}}
   <div class="wrap">
     <h2 class="rv">{t['it_h']}</h2>
     <p class="lead rv">{t['it_p']}</p>
-    {RAPTOR.format(alt=t['raptor_alt'])}
     <div class="its">{its}</div>
   </div>
 </section>
