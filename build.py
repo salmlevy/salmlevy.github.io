@@ -8,7 +8,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-SITE = "https://salmlevy.github.io"
+SITE = "https://salmlevy.vercel.app"
 GITHUB = "https://github.com/salmlevy"
 LINKEDIN = "https://www.linkedin.com/in/simonlevym"
 REPO = "https://github.com/salmlevy/salmlevy.github.io"
@@ -349,7 +349,7 @@ footer a{{text-decoration:none}}
 .js .rv.in{{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}#top>img{{animation:none}}.its figure img{{transition:none}}.js .rv{{opacity:1;transform:none;transition:none}}}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>if(location.hostname.endsWith('github.io'))location.replace('https://salmlevy.vercel.app'+location.pathname+location.hash);document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">{'Saltar al contenido' if t['lang']=='es' else 'Skip to content'}</a>

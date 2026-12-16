@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://salmlevy.github.io/sitemap.xml
+Sitemap: https://salmlevy.vercel.app/sitemap.xml
