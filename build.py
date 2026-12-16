@@ -76,7 +76,7 @@ ES = dict(
     credit="Fotografías: NASA y SpaceX",
     rimg=[("raptor-2016.jpg","Primer encendido de un motor Raptor en banco de pruebas, de noche, con una llama rosa y naranja","2016 · Primer encendido. Funciona, pero apenas.","SpaceX, CC0"),
           ("raptor-1.jpg","Motor Raptor de primera generación en primer plano, cubierto de cables, tubos y sensores expuestos","2020 · Raptor 1. Potente, con cada pieza a la vista.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recorte'),
-          ("raptor-3.jpg","Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia","2026 · Raptor 3. 33 motores integrados en un solo sistema.","SpaceX, vía NASA")],
+          ("raptor-3.jpg","Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia","2026 · Raptor 3. 33 motores integrados en un solo sistema.",'SpaceX, vía NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">Ver los motores Raptor en spacex.com ↗</a>')],
     raptor_alt="Tres motores dibujados de izquierda a derecha, cada uno con menos piezas que el anterior",
     job="Lead Product Manager AI-native",
 )
@@ -143,7 +143,7 @@ EN = dict(
     credit="Photos: NASA and SpaceX",
     rimg=[("raptor-2016.jpg","First firing of a Raptor engine on a test stand at night, with a pink and orange flame","2016 · First firing. It works, barely.","SpaceX, CC0"),
           ("raptor-1.jpg","Close-up of a first-generation Raptor engine covered in exposed cables, pipes and sensors","2020 · Raptor 1. Powerful, with every part exposed.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped'),
-          ("raptor-3.jpg","Base of a Super Heavy booster with its 33 engines integrated under one clean structure","2026 · Raptor 3. 33 engines integrated into one system.","SpaceX, via NASA")],
+          ("raptor-3.jpg","Base of a Super Heavy booster with its 33 engines integrated under one clean structure","2026 · Raptor 3. 33 engines integrated into one system.",'SpaceX, via NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">See the Raptor engines on spacex.com ↗</a>')],
     raptor_alt="Three engines drawn left to right, each with fewer parts than the last",
     job="AI-native Lead Product Manager",
 )
@@ -291,7 +291,8 @@ nav a{{min-height:44px;display:inline-flex;align-items:center}}
 .its article:hover figure img{{transform:scale(1.04)}}
 .its figcaption{{font-size:15px;color:var(--soft);margin-top:10px}}
 .its figcaption small{{display:block;font-size:13px;color:var(--dim);margin-top:2px}}
-.its figcaption a{{color:var(--dim)}}
+.its figcaption a{{color:var(--soft);text-underline-offset:3px;display:inline-block;padding-block:6px}}
+.its figcaption a:hover{{color:var(--ink)}}
 .its article{{padding:28px 28px 32px 0;border-bottom:1px solid var(--line)}}
 .its article+article{{padding-left:28px;border-left:1px solid var(--line)}}
 .its i,.nx i{{font-style:normal;color:var(--dim);font-size:15px}}
