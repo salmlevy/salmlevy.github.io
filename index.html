@@ -30,11 +30,11 @@
 <meta name="twitter:title" content="Simón Levy · Product Manager AI-native en fintech">
 <meta name="twitter:description" content="Simón Levy, Lead Product Manager AI-native en Ciudad de México. Motores de decisión de crédito, agentes de IA en producción y equipos que lanzan 10× más.">
 <meta name="twitter:image" content="https://salmlevy.vercel.app/img/og.jpg">
-<link rel="preload" as="image" href="img/nave.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/nave.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://salmlevy.vercel.app/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling", "jobTitle": "Lead Product Manager AI-native", "url": "https://salmlevy.vercel.app/", "image": "https://salmlevy.vercel.app/img/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"}, "sameAs": ["https://github.com/salmlevy", "https://www.linkedin.com/in/simonlevym"], "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning", "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"], "knowsLanguage": ["es", "en"]}, {"@type": "ProfilePage", "@id": "https://salmlevy.vercel.app/#page", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy · Product Manager AI-native en fintech", "description": "Simón Levy, Lead Product Manager AI-native en Ciudad de México. Motores de decisión de crédito, agentes de IA en producción y equipos que lanzan 10× más.", "inLanguage": "es", "dateModified": "2026-12-15", "mainEntity": {"@id": "https://salmlevy.vercel.app/#simon"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://salmlevy.vercel.app/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling", "url": "https://salmlevy.vercel.app/", "image": "https://salmlevy.vercel.app/img/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"}, "sameAs": ["https://github.com/salmlevy", "https://www.linkedin.com/in/simonlevym"], "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning", "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"], "knowsLanguage": ["es", "en"], "jobTitle": "Lead Product Manager AI-native"}, {"@type": "WebSite", "@id": "https://salmlevy.vercel.app/#site", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy", "inLanguage": ["es", "en"], "publisher": {"@id": "https://salmlevy.vercel.app/#simon"}}, {"@type": "ProfilePage", "@id": "https://salmlevy.vercel.app/#page", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy · Product Manager AI-native en fintech", "description": "Simón Levy, Lead Product Manager AI-native en Ciudad de México. Motores de decisión de crédito, agentes de IA en producción y equipos que lanzan 10× más.", "inLanguage": "es", "dateModified": "2026-12-16", "isPartOf": {"@id": "https://salmlevy.vercel.app/#site"}, "mainEntity": {"@id": "https://salmlevy.vercel.app/#simon"}}]}</script>
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--dim:#8b8f95;--soft:#c9cbce;--line:#1f2124;--hot:#ff5a1f}
 *{box-sizing:border-box;min-width:0}
@@ -138,6 +138,16 @@ li:last-child time,li:last-child h3{color:var(--hot)}
 .nx div+div{padding-left:28px;border-left:1px solid var(--line)}
 @media(max-width:900px){.nx div+div{padding-left:0;border-left:0}}
 
+.hire{padding-top:clamp(120px,16vw,200px)}
+.hire h1{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.05}
+.hire h2{font-size:clamp(28px,3vw,40px);margin-top:clamp(64px,9vw,120px)}
+.hire .cta a:first-child{background:var(--hot);border-color:var(--hot);color:#000}
+.faq{margin-top:32px;border-top:1px solid var(--line);max-width:52em}
+.faq div{padding:24px 0;border-bottom:1px solid var(--line)}
+.faq h3{font-weight:400;font-size:21px;line-height:1.3}
+.faq p{color:var(--soft);margin-top:8px}
+.hire .back{display:inline-block;margin-top:clamp(48px,7vw,80px);color:var(--soft);text-underline-offset:4px;padding-block:12px}
+
 #contacto{min-height:90svh}
 #contacto>img{object-position:40% 50%}
 #contacto h2{font-size:clamp(40px,7vw,96px);max-width:11em}
@@ -154,22 +164,23 @@ footer a{text-decoration:none}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<nav aria-label="Secciones"><a href="#top">Simón Levy</a><div class="l"><a href="#iteraciones">Iteraciones</a><a href="#proyectos">Proyectos</a><a href="#mision">Misión</a><a href="#contacto">Contacto</a><a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a></div></nav>
+<nav aria-label="Secciones"><a href="#top">Simón Levy</a><div class="l"><a href="#iteraciones">Iteraciones</a><a href="#proyectos">Proyectos</a><a href="#mision">Misión</a><a href="#contacto">Contacto</a><a href="trabajemos/">Trabajemos</a><a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a></div></nav>
+
 
 <header class="shot" id="top">
-  <img src="img/nave.jpg" alt="Nave espacial tripulada en primer plano, iluminada por el sol contra el negro del espacio" width="1920" height="1078" fetchpriority="high">
+  <img src="img/nave.webp" alt="Nave espacial tripulada en primer plano, iluminada por el sol contra el negro del espacio" width="1920" height="1078" fetchpriority="high">
   <div class="t pad"><div class="wrap">
     <small>Product Manager AI-native · Ciudad de México</small>
     <h1>Simón Levy</h1>
     <p>Construyo productos que deciden mejor. Ahora, con agentes de IA.</p>
-    <div class="cta"><a href="https://www.linkedin.com/in/simonlevym" rel="me">LinkedIn</a><a href="https://github.com/salmlevy" rel="me">GitHub</a></div>
+    <div class="cta"><a href="https://www.linkedin.com/in/simonlevym" rel="me" data-ev="linkedin">LinkedIn</a><a href="https://github.com/salmlevy" rel="me" data-ev="github">GitHub</a></div>
   </div></div>
 </header>
 
 <main id="contenido">
 <section class="intro sec pad" aria-label="Iteraciones">
   <div class="wrap">
-    <p class="big rv">Trece años llevando ideas a producción, ocho construyendo producto de software. <span>Hoy la IA está en todo mi ciclo: del discovery a la prueba, del análisis a la decisión.</span></p>
+    <p class="big rv">Soy Lead Product Manager AI-native en Ciudad de México y llevo agentes de IA a producción en crédito al consumo. <span>Trece años llevando ideas a producción, ocho construyendo producto de software. Hoy la IA está en todo mi ciclo: del discovery a la prueba, del análisis a la decisión.</span></p>
     <div class="nums"><div class="rv"><b>~10×</b><span>lo que lanza mi equipo frente a hace dos años, con mejor calidad</span></div><div class="rv"><b>&lt;10 min</b><span>para decidir un crédito con el motor automatizado; antes, 2 horas</span></div><div class="rv"><b>−50%</b><span>de first-payment default al año, junto con Data y Riesgos</span></div><div class="rv"><b>3</b><span>empresas digitales cofundadas</span></div></div>
   </div>
 </section>
@@ -178,7 +189,7 @@ footer a{text-decoration:none}
   <div class="wrap">
     <h2 class="rv">Tres versiones del mismo motor</h2>
     <p class="lead rv">El Raptor de SpaceX pasó de una prueba que apenas encendía a 33 motores integrados en un solo sistema. Mi carrera ha seguido la misma curva: encender, dominar la complejidad e integrar.</p>
-    <div class="its"><article class="rv"><figure><img src="img/raptor-2016.jpg" alt="Primer encendido de un motor Raptor en banco de pruebas, de noche, con una llama rosa y naranja" width="800" height="1000" loading="lazy"><figcaption>2016 · Primer encendido. Funciona, pero apenas. <small>SpaceX, CC0</small></figcaption></figure><i>v1 · 2013 – 2022</i><h3>Construir a mano</h3><p>Un portafolio de más de 180 proyectos y tres empresas cofundadas: telemedicina, inversión inmobiliaria y creación de empresas digital. Muchas piezas y mucho esfuerzo por cada resultado.</p><strong>De 1 mes a 7 días para crear una empresa</strong></article><article class="rv"><figure><img src="img/raptor-1.jpg" alt="Motor Raptor de primera generación en primer plano, cubierto de cables, tubos y sensores expuestos" width="800" height="1000" loading="lazy"><figcaption>2020 · Raptor 1. Potente, con cada pieza a la vista. <small><a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recorte</small></figcaption></figure><i>v2 · 2022 – 2025</i><h3>Producto que decide</h3><p>De lanzar proyectos a diseñar sistemas: un motor de decisión de crédito e identidad y documentos verificados de forma automática.</p><strong>De 2 horas a menos de 10 minutos por decisión</strong></article><article class="rv"><figure><img src="img/raptor-3.jpg" alt="Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia" width="800" height="1000" loading="lazy"><figcaption>2026 · Raptor 3. 33 motores integrados en un solo sistema. <small>SpaceX, vía NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">Ver los motores Raptor en spacex.com ↗</a></small></figcaption></figure><i>v3 · 2025 –</i><h3>AI-native</h3><p>La IA dentro de todo el ciclo de producto y agentes que hacen trabajo real. Menos piezas, más empuje.</p><strong>~10× lo que lanzábamos hace dos años</strong></article></div>
+    <div class="its"><article class="rv"><figure><img src="img/raptor-2016.webp" alt="Primer encendido de un motor Raptor en banco de pruebas, de noche, con una llama rosa y naranja" width="800" height="1000" loading="lazy"><figcaption>2016 · Primer encendido. Funciona, pero apenas. <small>SpaceX, CC0</small></figcaption></figure><i>v1 · 2013 – 2022</i><h3>Construir a mano</h3><p>Un portafolio de más de 180 proyectos y tres empresas cofundadas: telemedicina, inversión inmobiliaria y creación de empresas digital. Muchas piezas y mucho esfuerzo por cada resultado.</p><strong>De 1 mes a 7 días para crear una empresa</strong></article><article class="rv"><figure><img src="img/raptor-1.webp" alt="Motor Raptor de primera generación en primer plano, cubierto de cables, tubos y sensores expuestos" width="800" height="1000" loading="lazy"><figcaption>2020 · Raptor 1. Potente, con cada pieza a la vista. <small><a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recorte</small></figcaption></figure><i>v2 · 2022 – 2025</i><h3>Producto que decide</h3><p>De lanzar proyectos a diseñar sistemas: un motor de decisión de crédito e identidad y documentos verificados de forma automática.</p><strong>De 2 horas a menos de 10 minutos por decisión</strong></article><article class="rv"><figure><img src="img/raptor-3.webp" alt="Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia" width="800" height="1000" loading="lazy"><figcaption>2026 · Raptor 3. 33 motores integrados en un solo sistema. <small>SpaceX, vía NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">Ver los motores Raptor en spacex.com ↗</a></small></figcaption></figure><i>v3 · 2025 –</i><h3>AI-native</h3><p>La IA dentro de todo el ciclo de producto y agentes que hacen trabajo real. Menos piezas, más empuje.</p><strong>~10× lo que lanzábamos hace dos años</strong></article></div>
   </div>
 </section>
 
@@ -192,13 +203,13 @@ footer a{text-decoration:none}
 
 <section class="pad" id="trayectoria" style="padding-bottom:clamp(80px,12vw,160px)">
   <div class="wrap split">
-    <figure><img src="img/motor.jpg" alt="Tobera de un motor de cohete en primer plano en un banco de pruebas al atardecer" width="600" height="867" loading="lazy"></figure>
+    <figure><img src="img/motor.webp" alt="Tobera de un motor de cohete en primer plano en un banco de pruebas al atardecer" width="600" height="867" loading="lazy"></figure>
     <div><h2 class="rv">Trayectoria</h2><ol><li class="rv"><time>2012 – 2014</time><h3>Fundamentos</h3><p>Economía y una maestría en finanzas corporativas y derivados: aprender a leer el riesgo antes de construir.</p></li><li class="rv"><time>2013 – 2016</time><h3>Estrategia a escala</h3><p>Un portafolio de más de 180 proyectos con 4 analistas; más de 40 implementados y reporte mensual al directorio sobre US$35 MM.</p></li><li class="rv"><time>2016 – 2018</time><h3>Primer despegue propio</h3><p>Cofundé y dirigí una plataforma de telemedicina web y móvil con una aseguradora como socio. Más de 400 pacientes.</p></li><li class="rv"><time>2019 – 2021</time><h3>Segundo vuelo</h3><p>Cofundé productos de asesoría inmobiliaria internacional para más de 20 inversionistas, con un programa patrimonial de más de US$2 MM.</p></li><li class="rv"><time>2020 – 2022</time><h3>Tercer vuelo</h3><p>Cofundé una plataforma que llevó la creación de empresas de un mes a siete días, sin papel. Más de 50 empresas en seis meses.</p></li><li class="rv"><time>2022 – 2025</time><h3>Decisiones en minutos</h3><p>Diseñé y lancé el primer motor de decisión de crédito automatizado del segmento, con mejor detección de fraude.</p></li><li class="rv"><time>2025 – hoy</time><h3>Liderar el sistema</h3><p>Dueño del roadmap de originación y underwriting y del P&amp;L del análisis de crédito.</p></li><li class="rv"><time>2026</time><h3>Producto AI-native</h3><p>Agentes en producción y clases para crearlos, profesionalizarlos y dominarlos.</p></li></ol></div>
   </div>
 </section>
 
 <section class="shot" id="ignicion">
-  <img src="img/despegue.jpg" alt="Cohete despegando de noche con una columna de fuego intenso" width="1080" height="1360" loading="lazy">
+  <img src="img/despegue.webp" alt="Cohete despegando de noche con una columna de fuego intenso" width="1080" height="1360" loading="lazy">
   <div class="t pad"><div class="wrap">
     <small>T-0 · Diciembre 2026</small>
     <h2>Ignición</h2>
@@ -208,7 +219,7 @@ footer a{text-decoration:none}
 
 <section class="sec pad" id="mision">
   <div class="wrap">
-    <img class="sat rv" src="img/satelite.jpg" alt="Satélite en primer plano sobre nubes, recién liberado en órbita" width="1000" height="1250" loading="lazy">
+    <img class="sat rv" src="img/satelite.webp" alt="Satélite en primer plano sobre nubes, recién liberado en órbita" width="1000" height="1250" loading="lazy">
     <h2 class="rv">Hacia dónde voy</h2>
     <p class="mission rv">Misión: <b>que las buenas decisiones lleguen a más personas, más rápido, con personas y agentes construyendo juntos.</b></p>
     <div class="nx"><div class="rv"><i>2027</i><h3>Dominar agentes</h3><p>Diseñar, evaluar y operar sistemas de agentes que hagan trabajo real, con métricas y control humano en cada etapa.</p></div><div class="rv"><i>Después</i><h3>Decidir en tiempo real</h3><p>Productos donde la mayoría de las decisiones se toman al instante, con mejor riesgo y mejor experiencia a la vez.</p></div><div class="rv"><i>Órbita</i><h3>Liderar producto AI-native</h3><p>Equipos donde personas y agentes construyen juntos, y donde lanzar 10× más es el punto de partida.</p></div></div>
@@ -220,17 +231,18 @@ footer a{text-decoration:none}
   <div class="t pad"><div class="wrap">
     <h2>La misión apenas empieza.</h2>
     <p>Si construyes producto con IA, en fintech o fuera de ella, hablemos.</p>
-    <div class="cta"><a href="https://www.linkedin.com/in/simonlevym" rel="me">LinkedIn</a><a href="https://github.com/salmlevy" rel="me">GitHub</a></div>
+    <div class="cta"><a href="trabajemos/" data-ev="hire">Trabajemos</a><a href="https://www.linkedin.com/in/simonlevym" rel="me" data-ev="linkedin">LinkedIn</a><a href="https://github.com/salmlevy" rel="me" data-ev="github">GitHub</a></div>
   </div></div>
 </section>
 </main>
-
 <footer class="pad">
   <span>© 2026 Simón Levy · Ciudad de México</span>
   <span>Fotografías: NASA y SpaceX</span>
 </footer>
 
 <script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)va('event',{name:'contacto_'+a.dataset.ev,data:{page:location.pathname}})});
 {
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -241,5 +253,6 @@ const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.
 if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 }
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

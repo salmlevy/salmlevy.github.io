@@ -1,18 +1,23 @@
-"""Genera el sitio estático bilingüe (ES en /, EN en /en/).
+"""Genera el sitio estático bilingüe (ES en /, EN en /en/) y la página Trabajemos juntos.
 
 Uso: python3 build.py
 Edita los textos en ES y EN más abajo y vuelve a correrlo.
 """
 import json
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 SITE = "https://salmlevy.vercel.app"
 GITHUB = "https://github.com/salmlevy"
 LINKEDIN = "https://www.linkedin.com/in/simonlevym"
 REPO = "https://github.com/salmlevy/salmlevy.github.io"
+PROFILES = [GITHUB, LINKEDIN]  # suma aquí X, Substack o YouTube cuando existan
+EMAIL = ""  # email público; vacío = el botón de email no se muestra
+CV = "cv-simon-levy.pdf"  # coloca el PDF en la raíz; si no existe, el botón no se muestra
 TODAY = date.today().isoformat()
+ROOT = Path(__file__).parent
+HAS_CV = (ROOT / CV).exists()
 
 ES = dict(
     lang="es", locale="es_MX", path="/", other_path="/en/", other_label="EN", other_name="English",
@@ -22,7 +27,7 @@ ES = dict(
     hero_kicker="Product Manager AI-native · Ciudad de México",
     hero_p="Construyo productos que deciden mejor. Ahora, con agentes de IA.",
     hero_alt="Nave espacial tripulada en primer plano, iluminada por el sol contra el negro del espacio",
-    intro='Trece años llevando ideas a producción, ocho construyendo producto de software. <span>Hoy la IA está en todo mi ciclo: del discovery a la prueba, del análisis a la decisión.</span>',
+    intro='Soy Lead Product Manager AI-native en Ciudad de México y llevo agentes de IA a producción en crédito al consumo. <span>Trece años llevando ideas a producción, ocho construyendo producto de software. Hoy la IA está en todo mi ciclo: del discovery a la prueba, del análisis a la decisión.</span>',
     nums=[("~10×", "lo que lanza mi equipo frente a hace dos años, con mejor calidad"),
           ("&lt;10 min", "para decidir un crédito con el motor automatizado; antes, 2 horas"),
           ("−50%", "de first-payment default al año, junto con Data y Riesgos"),
@@ -79,6 +84,31 @@ ES = dict(
           ("raptor-3.jpg","Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia","2026 · Raptor 3. 33 motores integrados en un solo sistema.",'SpaceX, vía NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">Ver los motores Raptor en spacex.com ↗</a>')],
     raptor_alt="Tres motores dibujados de izquierda a derecha, cada uno con menos piezas que el anterior",
     job="Lead Product Manager AI-native",
+    hire_path="/trabajemos/", hire_nav="Trabajemos",
+    hire_title="Trabajemos juntos · Simón Levy, Product Manager AI-native",
+    hire_desc="Simón Levy busca liderar producto AI-native en equipos que ponen agentes de IA a hacer trabajo real. Resultados, CV y contacto directo.",
+    hire_h="Trabajemos juntos",
+    hire_p="Busco liderar producto AI-native en equipos que ponen agentes y modelos a hacer trabajo real: laboratorios de IA, fintech y startups que construyen en la frontera.",
+    hire_what_h="Qué aporto",
+    hire_what=[("Agentes en producción", "Llevar agentes de IA de prototipo a producción, con evals, métricas y control humano en cada etapa."),
+               ("Productos que deciden", "Motores de decisión de crédito, riesgo, fraude e identidad, con impacto medible en el P&amp;L."),
+               ("Equipos AI-native", "Un ciclo de producto con IA de punta a punta que multiplica lo que el equipo lanza.")],
+    hire_proof_h="La prueba",
+    hire_cta_h="Hablemos",
+    hire_cta_p="La forma más rápida de llegar a mí:",
+    hire_email="Escríbeme", hire_cv="Descargar CV (PDF)", hire_back="Ver la trayectoria completa",
+    hire_li="Escríbeme por LinkedIn",
+    faq_h="Preguntas frecuentes",
+    faq=[("¿Qué tipo de rol buscas?",
+          "Liderar producto AI-native en laboratorios de IA, fintech o startups que construyen en la frontera, en equipos donde agentes y modelos hacen trabajo real."),
+         ("¿Qué agentes de IA has llevado a producción?",
+          "Agentes que auditan cada etapa del análisis de crédito, un agente de voz que llama a las referencias de los solicitantes y agentes LLM sobre PostgreSQL para forense de incidentes y documentación del ciclo de producto."),
+         ("¿Cómo sabes que un agente funciona?",
+          "Con evals, métricas por etapa y control humano en cada paso. Un agente pasa de prototipo a producción solo cuando sus resultados se pueden medir."),
+         ("¿Qué experiencia tienes en crédito y riesgo?",
+          "Diseñé y lancé el primer motor de decisión de crédito automatizado del segmento: de 2 horas a menos de 10 minutos por decisión y 50% menos first-payment default al año. Hoy soy dueño del roadmap de originación y underwriting y del P&amp;L del análisis de crédito."),
+         ("¿Dónde estás y en qué idiomas trabajas?",
+          "En Ciudad de México. Trabajo en español e inglés.")],
 )
 
 EN = dict(
@@ -89,7 +119,7 @@ EN = dict(
     hero_kicker="AI-native Product Manager · Mexico City",
     hero_p="I build products that make better decisions. Now, with AI agents.",
     hero_alt="Close-up of a crewed spacecraft lit by the sun against the black of space",
-    intro='Thirteen years taking ideas to production, eight building software products. <span>Today AI runs through my whole cycle: from discovery to testing, from analysis to decision.</span>',
+    intro='I’m an AI-native Lead Product Manager in Mexico City, and I put AI agents into production in consumer credit. <span>Thirteen years taking ideas to production, eight building software products. Today AI runs through my whole cycle: from discovery to testing, from analysis to decision.</span>',
     nums=[("~10×", "what my team ships compared with two years ago, at higher quality"),
           ("&lt;10 min", "to decide on a loan with the automated engine; it used to take 2 hours"),
           ("−50%", "first-payment default per year, together with Data and Risk"),
@@ -146,6 +176,31 @@ EN = dict(
           ("raptor-3.jpg","Base of a Super Heavy booster with its 33 engines integrated under one clean structure","2026 · Raptor 3. 33 engines integrated into one system.",'SpaceX, via NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">See the Raptor engines on spacex.com ↗</a>')],
     raptor_alt="Three engines drawn left to right, each with fewer parts than the last",
     job="AI-native Lead Product Manager",
+    hire_path="/en/work-with-me/", hire_nav="Work with me",
+    hire_title="Work with me · Simón Levy, AI-native Product Manager",
+    hire_desc="Simón Levy is looking to lead AI-native product at teams that put AI agents to do real work. Results, résumé and direct contact.",
+    hire_h="Work with me",
+    hire_p="I’m looking to lead AI-native product at teams that put agents and models to do real work: AI labs, fintech and startups building at the frontier.",
+    hire_what_h="What I bring",
+    hire_what=[("Agents in production", "Taking AI agents from prototype to production, with evals, metrics and human control at every stage."),
+               ("Products that decide", "Credit, risk, fraud and identity decision engines, with measurable P&amp;L impact."),
+               ("AI-native teams", "An end-to-end AI product cycle that multiplies what the team ships.")],
+    hire_proof_h="The proof",
+    hire_cta_h="Let’s talk",
+    hire_cta_p="The fastest ways to reach me:",
+    hire_email="Email me", hire_cv="Download résumé (PDF)", hire_back="See the full trajectory",
+    hire_li="Message me on LinkedIn",
+    faq_h="Frequently asked questions",
+    faq=[("What kind of role are you looking for?",
+          "Leading AI-native product at AI labs, fintech or startups building at the frontier, on teams where agents and models do real work."),
+         ("Which AI agents have you put into production?",
+          "Agents that audit each stage of the credit review, a voice agent that calls applicants’ references, and LLM agents over PostgreSQL for incident forensics and product documentation."),
+         ("How do you know an agent works?",
+          "With evals, per-stage metrics and human control at every step. An agent moves from prototype to production only when its results can be measured."),
+         ("What is your experience in credit and risk?",
+          "I designed and launched the segment’s first automated credit decision engine: from 2 hours to under 10 minutes per decision and 50% less first-payment default per year. Today I own the origination and underwriting roadmap and the credit-review P&amp;L."),
+         ("Where are you based and which languages do you work in?",
+          "Mexico City. I work in Spanish and English.")],
 )
 
 # Three engine drawings: each version has fewer external parts.
@@ -170,54 +225,56 @@ RAPTOR = ('<svg class="raptor" viewBox="0 0 760 440" role="img" aria-label="{alt
           + engine(130, 10, "v1") + engine(380, 5, "v2") + engine(630, 0, "v3") + '</svg>')
 
 
-def page(t):
-    alt = t["path"]
-    url = SITE + t["path"]
-    ld = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "Person", "@id": SITE + "/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling",
-             "jobTitle": t["job"], "url": url, "image": SITE + "/img/og.jpg",
-             "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"},
-             "sameAs": [GITHUB, LINKEDIN],
-             "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning",
-                            "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"],
-             "knowsLanguage": ["es", "en"]},
-            {"@type": "ProfilePage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
-             "inLanguage": t["lang"], "dateModified": TODAY, "mainEntity": {"@id": SITE + "/#simon"}},
-        ],
-    }
-    pre = "../" if t["lang"] == "en" else ""
-    img = lambda n: f"{pre}img/{n}"
-    ids = ["iteraciones", "proyectos", "mision", "contacto"]
-    nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t["nav"]))
-    nums = "".join(f'<div class="rv"><b>{a}</b><span>{b}</span></div>' for a, b in t["nums"])
-    its = "".join(f'<article class="rv"><figure><img src="{img(ri[0])}" alt="{ri[1]}" width="800" height="1000" loading="lazy"><figcaption>{ri[2]} <small>{ri[3]}</small></figcaption></figure><i>{k}</i><h3>{h}</h3><p>{p}</p><strong>{r}</strong></article>' for (k, h, p, r), ri in zip(t["its"], t["rimg"]))
-    prs = "".join(
-        f'<article class="rv"><h3>{h}</h3><p class="res">{r}</p><dl><dt>{t["lab"][0]}</dt><dd>{pb}</dd><dt>{t["lab"][1]}</dt><dd>{b}</dd></dl></article>'
-        for h, r, pb, b in t["prs"])
-    tl = "".join(f'<li class="rv"><time>{y}</time><h3>{h}</h3><p>{p}</p></li>' for y, h, p in t["tl"])
-    nx = "".join(f'<div class="rv"><i>{k}</i><h3>{h}</h3><p>{p}</p></div>' for k, h, p in t["nx"])
+PERSON = {"@type": "Person", "@id": SITE + "/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling",
+          "url": SITE + "/", "image": SITE + "/img/og.jpg",
+          "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"},
+          "sameAs": PROFILES,
+          "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning",
+                         "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"],
+          "knowsLanguage": ["es", "en"]}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Simón Levy",
+           "inLanguage": ["es", "en"], "publisher": {"@id": SITE + "/#simon"}}
+
+
+def rel(path):
+    """Prefijo relativo a la raíz para una página servida en `path`."""
+    return "../" * (path.count("/") - 1)
+
+
+def pic(name):
+    """Usa la versión WebP de una foto si build.py la generó (solo cuando pesa menos)."""
+    w = name.rsplit(".", 1)[0] + ".webp"
+    return w if (ROOT / "img" / w).exists() else name
+
+
+def track(ev):
+    return f' data-ev="{ev}"'
+
+
+def head(t, path, es, en, title, desc, ld, og_type="profile", preload=None):
+    url = SITE + path
+    pre = rel(path)
+    pl = f'<link rel="preload" as="image" href="{pre}img/{preload}" fetchpriority="high">\n' if preload else ""
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t['title']}</title>
+<title>{title}</title>
 <meta name="claude:search" content="Sitio personal minimalista en negro con fotografías espaciales en primer plano. Cuenta una carrera de producto como iteraciones de un motor de cohete, con proyectos que muestran resultado, problema y solución, una línea de tiempo y la misión. Parecido a un portafolio o a un sitio de lanzamientos espaciales.">
-<meta name="description" content="{escape(t['desc'])}">
+<meta name="description" content="{escape(desc)}">
 <meta name="author" content="Simón Levy">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="es" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<link rel="alternate" hreflang="es" href="{SITE}{es}">
+<link rel="alternate" hreflang="en" href="{SITE}{en}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{es}">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Simón Levy">
-<meta property="og:title" content="{escape(t['title'])}">
-<meta property="og:description" content="{escape(t['desc'])}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{t['locale']}">
 <meta property="og:image" content="{SITE}/img/og.jpg">
@@ -227,11 +284,10 @@ def page(t):
 <meta property="profile:first_name" content="Simón">
 <meta property="profile:last_name" content="Levy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{escape(t['title'])}">
-<meta name="twitter:description" content="{escape(t['desc'])}">
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(desc)}">
 <meta name="twitter:image" content="{SITE}/img/og.jpg">
-<link rel="preload" as="image" href="{img('nave.jpg')}" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{pl}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -338,6 +394,16 @@ li:last-child time,li:last-child h3{{color:var(--hot)}}
 .nx div+div{{padding-left:28px;border-left:1px solid var(--line)}}
 @media(max-width:900px){{.nx div+div{{padding-left:0;border-left:0}}}}
 
+.hire{{padding-top:clamp(120px,16vw,200px)}}
+.hire h1{{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.05}}
+.hire h2{{font-size:clamp(28px,3vw,40px);margin-top:clamp(64px,9vw,120px)}}
+.hire .cta a:first-child{{background:var(--hot);border-color:var(--hot);color:#000}}
+.faq{{margin-top:32px;border-top:1px solid var(--line);max-width:52em}}
+.faq div{{padding:24px 0;border-bottom:1px solid var(--line)}}
+.faq h3{{font-weight:400;font-size:21px;line-height:1.3}}
+.faq p{{color:var(--soft);margin-top:8px}}
+.hire .back{{display:inline-block;margin-top:clamp(48px,7vw,80px);color:var(--soft);text-underline-offset:4px;padding-block:12px}}
+
 #contacto{{min-height:90svh}}
 #contacto>img{{object-position:40% 50%}}
 #contacto h2{{font-size:clamp(40px,7vw,96px);max-width:11em}}
@@ -352,9 +418,73 @@ footer a{{text-decoration:none}}
 </style>
 <script>if(location.hostname.endsWith('github.io'))location.replace('https://salmlevy.vercel.app'+location.pathname+location.hash);document.documentElement.classList.add('js')</script>
 </head>
-<body>
+"""
+
+
+def top(t, path, other_path):
+    """Enlace de salto y barra de navegación. En la home las secciones son anclas; fuera de ella, enlaces a la home."""
+    pre = rel(path)
+    home = "" if path == t["path"] else pre + t["path"].lstrip("/")
+    ids = ["iteraciones", "proyectos", "mision", "contacto"]
+    links = "".join(f'<a href="{home}#{i}">{n}</a>' for i, n in zip(ids, t["nav"]))
+    links += f'<a href="{pre}{t["hire_path"].lstrip("/")}">{t["hire_nav"]}</a>'
+    o = "en" if t["lang"] == "es" else "es"
+    return f"""<body>
 <a class="skip" href="#contenido">{'Saltar al contenido' if t['lang']=='es' else 'Skip to content'}</a>
-<nav aria-label="{'Secciones' if t['lang']=='es' else 'Sections'}"><a href="#top">Simón Levy</a><div class="l">{nav}<a class="lang" href="{'en/' if t['lang']=='es' else '../'}" hreflang="{ 'en' if t['lang']=='es' else 'es'}" lang="{ 'en' if t['lang']=='es' else 'es'}" title="{t['other_name']}">{t['other_label']}</a></div></nav>
+<nav aria-label="{'Secciones' if t['lang']=='es' else 'Sections'}"><a href="{home}#top">Simón Levy</a><div class="l">{links}<a class="lang" href="{pre}{other_path.lstrip('/')}" hreflang="{o}" lang="{o}" title="{t['other_name']}">{t['other_label']}</a></div></nav>
+"""
+
+
+def foot(t, extra_js=""):
+    """Pie, analítica de Vercel y eventos de clic en enlaces de contacto (data-ev)."""
+    return f"""<footer class="pad">
+  <span>© {date.today().year} Simón Levy · Ciudad de México</span>
+  <span>{t['credit']}</span>
+</footer>
+
+<script>
+window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};
+document.addEventListener('click',e=>{{const a=e.target.closest('[data-ev]');if(a)va('event',{{name:'contacto_'+a.dataset.ev,data:{{page:location.pathname}}}})}});
+{extra_js}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
+"""
+
+
+def contact_links(t, pre, hire_first=False, li_label="LinkedIn"):
+    out = []
+    if hire_first:
+        out.append(f'<a href="{pre}{t["hire_path"].lstrip("/")}"{track("hire")}>{t["hire_nav"]}</a>')
+    if EMAIL:
+        out.append(f'<a href="mailto:{EMAIL}"{track("email")}>{t["hire_email"]}</a>')
+    if HAS_CV and not hire_first:
+        out.append(f'<a href="{pre}{CV}"{track("cv")}>{t["hire_cv"]}</a>')
+    out.append(f'<a href="{LINKEDIN}" rel="me"{track("linkedin")}>{li_label}</a>')
+    out.append(f'<a href="{GITHUB}" rel="me"{track("github")}>GitHub</a>')
+    return '<div class="cta">' + "".join(out) + "</div>"
+
+
+def page(t):
+    path = t["path"]
+    url = SITE + path
+    ld = {"@context": "https://schema.org", "@graph": [
+        dict(PERSON, jobTitle=t["job"]), WEBSITE,
+        {"@type": "ProfilePage", "@id": url + "#page", "url": url, "name": t["title"], "description": t["desc"],
+         "inLanguage": t["lang"], "dateModified": TODAY, "isPartOf": {"@id": SITE + "/#site"},
+         "mainEntity": {"@id": SITE + "/#simon"}},
+    ]}
+    pre = rel(path)
+    img = lambda n: f"{pre}img/{pic(n)}"
+    nums = "".join(f'<div class="rv"><b>{a}</b><span>{b}</span></div>' for a, b in t["nums"])
+    its = "".join(f'<article class="rv"><figure><img src="{img(ri[0])}" alt="{ri[1]}" width="800" height="1000" loading="lazy"><figcaption>{ri[2]} <small>{ri[3]}</small></figcaption></figure><i>{k}</i><h3>{h}</h3><p>{p}</p><strong>{r}</strong></article>' for (k, h, p, r), ri in zip(t["its"], t["rimg"]))
+    prs = "".join(
+        f'<article class="rv"><h3>{h}</h3><p class="res">{r}</p><dl><dt>{t["lab"][0]}</dt><dd>{pb}</dd><dt>{t["lab"][1]}</dt><dd>{b}</dd></dl></article>'
+        for h, r, pb, b in t["prs"])
+    tl = "".join(f'<li class="rv"><time>{y}</time><h3>{h}</h3><p>{p}</p></li>' for y, h, p in t["tl"])
+    nx = "".join(f'<div class="rv"><i>{k}</i><h3>{h}</h3><p>{p}</p></div>' for k, h, p in t["nx"])
+    return head(t, path, ES["path"], EN["path"], t["title"], t["desc"], ld, preload=pic("nave.jpg")) + top(t, path, t["other_path"]) + f"""
 
 <header class="shot" id="top">
   <img src="{img('nave.jpg')}" alt="{t['hero_alt']}" width="1920" height="1078" fetchpriority="high">
@@ -362,7 +492,7 @@ footer a{{text-decoration:none}}
     <small>{t['hero_kicker']}</small>
     <h1>Simón Levy</h1>
     <p>{t['hero_p']}</p>
-    <div class="cta"><a href="{LINKEDIN}" rel="me">LinkedIn</a><a href="{GITHUB}" rel="me">GitHub</a></div>
+    {contact_links(t, pre)}
   </div></div>
 </header>
 
@@ -420,44 +550,124 @@ footer a{{text-decoration:none}}
   <div class="t pad"><div class="wrap">
     <h2>{t['end_h']}</h2>
     <p>{t['end_p']}</p>
-    <div class="cta"><a href="{LINKEDIN}" rel="me">LinkedIn</a><a href="{GITHUB}" rel="me">GitHub</a></div>
+    {contact_links(t, pre, hire_first=True)}
   </div></div>
 </section>
 </main>
+""" + foot(t, PAGE_JS)
 
-<footer class="pad">
-  <span>© {date.today().year} Simón Levy · Ciudad de México</span>
-  <span>{t['credit']}</span>
-</footer>
 
-<script>
-{{
-const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{rootMargin:'0px 0px -8% 0px'}});
+PAGE_JS = """{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shots=[...document.querySelectorAll('.shot:not(#top)>img')];
 let tick=false;
-const par=()=>{{tick=false;const h=innerHeight;for(const im of shots){{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${{(p*-6).toFixed(2)}}%)`}}}};
-if(!still){{addEventListener('scroll',()=>{{if(!tick){{tick=true;requestAnimationFrame(par)}}}},{{passive:true}});par()}}
-}}
-</script>
-</body>
-</html>
-"""
+const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
+if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
+}"""
 
 
-root = Path(__file__).parent
-(root / "index.html").write_text(page(ES), encoding="utf-8")
-(root / "en").mkdir(exist_ok=True)
-(root / "en" / "index.html").write_text(page(EN), encoding="utf-8")
-(root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-alts = (f'<xhtml:link rel="alternate" hreflang="es" href="{SITE}/"/>'
-        f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/>'
-        f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>')
-(root / "sitemap.xml").write_text(
+def hire_page(t):
+    """Página "Trabajemos juntos": qué busco, qué aporto, la prueba y contacto directo."""
+    path = t["hire_path"]
+    other = EN["hire_path"] if t["lang"] == "es" else ES["hire_path"]
+    url = SITE + path
+    pre = rel(path)
+    ld = {"@context": "https://schema.org", "@graph": [
+        dict(PERSON, jobTitle=t["job"]), WEBSITE,
+        {"@type": "ContactPage", "@id": url + "#page", "url": url, "name": t["hire_title"], "description": t["hire_desc"],
+         "inLanguage": t["lang"], "dateModified": TODAY, "isPartOf": {"@id": SITE + "/#site"},
+         "about": {"@id": SITE + "/#simon"}},
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": t["lang"],
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": unescape(a)}} for q, a in t["faq"]]},
+    ]}
+    faq = "".join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in t["faq"])
+    what ="".join(f'<div><i>{i + 1:02d}</i><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(t["hire_what"]))
+    nums = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t["nums"])
+    tt = dict(t, other_path=other)
+    return head(t, path, ES["hire_path"], EN["hire_path"], t["hire_title"], t["hire_desc"], ld, og_type="website") + top(tt, path, other) + f"""
+<main id="contenido" class="hire sec pad"><div class="wrap">
+  <h1>{t['hire_h']}</h1>
+  <p class="lead">{t['hire_p']}</p>
+  {contact_links(t, pre, li_label=t['hire_li'])}
+
+  <h2>{t['hire_what_h']}</h2>
+  <div class="nx" style="margin-top:32px">{what}</div>
+
+  <h2>{t['hire_proof_h']}</h2>
+  <div class="nums intro" style="margin-top:32px">{nums}</div>
+
+  <h2>{t['faq_h']}</h2>
+  <div class="faq">{faq}</div>
+
+  <h2>{t['hire_cta_h']}</h2>
+  <p class="lead">{t['hire_cta_p']}</p>
+  {contact_links(t, pre, li_label=t['hire_li'])}
+
+  <a class="back" href="{pre}{t['path'].lstrip('/')}#proyectos">{t['hire_back']} →</a>
+</div></main>
+""" + foot(t)
+
+
+def make_webp():
+    """Genera img/*.webp a partir de los JPG solo si pesa menos; og.jpg se queda en JPG para redes."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow no está instalado: se omiten las versiones WebP")
+        return
+    for jpg in sorted((ROOT / "img").glob("*.jpg")):
+        if jpg.name == "og.jpg":
+            continue
+        webp = jpg.with_suffix(".webp")
+        if webp.exists() and webp.stat().st_mtime >= jpg.stat().st_mtime:
+            continue
+        Image.open(jpg).save(webp, "WEBP", quality=80, method=6)
+        if webp.stat().st_size >= jpg.stat().st_size:
+            webp.unlink()
+
+
+def write(path, html):
+    out = ROOT / path.lstrip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
+make_webp()
+# Cada entrada es (ruta ES, ruta EN, generador). Casos y notas futuras se suman aquí y entran solas al sitemap.
+PAGES = [(ES["path"], EN["path"], page), (ES["hire_path"], EN["hire_path"], hire_page)]
+for es, en, gen in PAGES:
+    write(es, gen(ES))
+    write(en, gen(EN))
+
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+urls = []
+for es, en, _ in PAGES:
+    alts = (f'<xhtml:link rel="alternate" hreflang="es" href="{SITE}{es}"/>'
+            f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{es}"/>')
+    urls += [f'<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{alts}</url>\n' for p in (es, en)]
+(ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod>{alts}</url>\n'
-    f'<url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>{alts}</url>\n'
-    '</urlset>\n')
+    + "".join(urls) + '</urlset>\n')
+
+(ROOT / "llms.txt").write_text(f"""# Simón Levy
+
+> AI-native Lead Product Manager in Mexico City. I put AI agents to make and audit decisions in production, in consumer credit: a credit decision engine that cut each decision from 2 hours to under 10 minutes, about 50% less first-payment default per year, and a team that ships about 10x what it did two years ago.
+
+Focus: AI agents in production (credit-review audit agents, a voice agent that calls references, LLM agents over PostgreSQL for incident forensics), evals, AI-native product management and credit decisioning (underwriting, KYC, fraud).
+
+## Pages
+
+- [Home (English)]({SITE}{EN['path']}): career, projects with outcomes, trajectory and mission
+- [Inicio (español)]({SITE}{ES['path']}): the same site in Spanish
+- [Work with me]({SITE}{EN['hire_path']}): what I bring, proof, FAQ and direct contact
+- [Trabajemos juntos (español)]({SITE}{ES['hire_path']}): the same page in Spanish
+
+## Profiles
+
+""" + "".join(f"- {p}\n" for p in PROFILES), encoding="utf-8")
 print("ok")
