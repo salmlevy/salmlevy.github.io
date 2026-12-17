@@ -1,0 +1,17 @@
+# Simón Levy
+
+> AI-native Lead Product Manager in Mexico City. I put AI agents to make and audit decisions in production, in consumer credit: a credit decision engine that cut each decision from 2 hours to under 10 minutes, about 50% less first-payment default per year, and a team that ships about 10x what it did two years ago.
+
+Focus: AI agents in production (credit-review audit agents, a voice agent that calls references, LLM agents over PostgreSQL for incident forensics), evals, AI-native product management and credit decisioning (underwriting, KYC, fraud).
+
+## Pages
+
+- [Home (English)](https://salmlevy.vercel.app/en/): career, projects with outcomes, trajectory and mission
+- [Inicio (español)](https://salmlevy.vercel.app/): the same site in Spanish
+- [Work with me](https://salmlevy.vercel.app/en/work-with-me/): what I bring, proof, FAQ and direct contact
+- [Trabajemos juntos (español)](https://salmlevy.vercel.app/trabajemos/): the same page in Spanish
+
+## Profiles
+
+- https://github.com/salmlevy
+- https://www.linkedin.com/in/simonlevym
