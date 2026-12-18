@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://salmlevy.vercel.app/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling", "url": "https://salmlevy.vercel.app/", "image": "https://salmlevy.vercel.app/img/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"}, "sameAs": ["https://github.com/salmlevy", "https://www.linkedin.com/in/simonlevym"], "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning", "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"], "knowsLanguage": ["es", "en"], "jobTitle": "Lead Product Manager AI-native"}, {"@type": "WebSite", "@id": "https://salmlevy.vercel.app/#site", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy", "inLanguage": ["es", "en"], "publisher": {"@id": "https://salmlevy.vercel.app/#simon"}}, {"@type": "ProfilePage", "@id": "https://salmlevy.vercel.app/#page", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy · Product Manager AI-native en fintech", "description": "Simón Levy, Lead Product Manager AI-native en Ciudad de México. Motores de decisión de crédito, agentes de IA en producción y equipos que lanzan 10× más.", "inLanguage": "es", "dateModified": "2026-12-16", "isPartOf": {"@id": "https://salmlevy.vercel.app/#site"}, "mainEntity": {"@id": "https://salmlevy.vercel.app/#simon"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://salmlevy.vercel.app/#simon", "name": "Simón Levy", "alternateName": "Simón Levy Medling", "url": "https://salmlevy.vercel.app/", "image": "https://salmlevy.vercel.app/img/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"}, "sameAs": ["https://github.com/salmlevy", "https://www.linkedin.com/in/simonlevym"], "knowsAbout": ["AI-native product management", "AI agents", "LLM agents", "Consumer credit", "Credit decisioning", "Underwriting", "Fintech", "KYC", "Product discovery", "AI SDLC"], "knowsLanguage": ["es", "en"], "jobTitle": "Lead Product Manager AI-native"}, {"@type": "WebSite", "@id": "https://salmlevy.vercel.app/#site", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy", "inLanguage": ["es", "en"], "publisher": {"@id": "https://salmlevy.vercel.app/#simon"}}, {"@type": "ProfilePage", "@id": "https://salmlevy.vercel.app/#page", "url": "https://salmlevy.vercel.app/", "name": "Simón Levy · Product Manager AI-native en fintech", "description": "Simón Levy, Lead Product Manager AI-native en Ciudad de México. Motores de decisión de crédito, agentes de IA en producción y equipos que lanzan 10× más.", "inLanguage": "es", "dateModified": "2026-12-17", "isPartOf": {"@id": "https://salmlevy.vercel.app/#site"}, "mainEntity": {"@id": "https://salmlevy.vercel.app/#simon"}}]}</script>
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--dim:#8b8f95;--soft:#c9cbce;--line:#1f2124;--hot:#ff5a1f}
 *{box-sizing:border-box;min-width:0}
@@ -68,6 +68,7 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 #top{align-items:center}
 #top::after{background:linear-gradient(90deg,#000 0,#0000 55%)}
 #top>img{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}
+#top>img{transition:opacity 1.8s ease}#top>img.off{opacity:0}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
 #top small{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}
 #top h1{font-size:clamp(52px,8.5vw,128px)}
@@ -76,7 +77,7 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #ffffffb0;text-decoration:none;font-size:15px;transition:background .25s,color .25s}
 .cta a:hover{background:#fff;color:#000}
 .cta a:first-child{background:#fff;color:#000}
-@media(min-width:1200px){#top>img{left:auto;width:66%}#top .wrap>*{max-width:44%}}
+@media(min-width:1200px){#top::after{background:linear-gradient(90deg,#000 0,#000 40%,#0000 70%)}#top>img{left:auto;width:66%}#top .wrap>*{max-width:44%}}
 @media(max-width:1199px){#top{align-items:end}#top>img{inset:0 0 auto 0;height:62%;object-position:62% 45%;animation:none}#top::after{background:linear-gradient(transparent 30%,#000 58%)}}
 
 .intro p.big{font-size:clamp(28px,3.6vw,46px);font-weight:300;line-height:1.2;max-width:24em}
@@ -167,7 +168,7 @@ footer a{text-decoration:none}
 <nav aria-label="Secciones"><a href="#top">Simón Levy</a><div class="l"><a href="#iteraciones">Iteraciones</a><a href="#proyectos">Proyectos</a><a href="#mision">Misión</a><a href="#contacto">Contacto</a><a href="trabajemos/">Trabajemos</a><a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a></div></nav>
 
 
-<header class="shot" id="top">
+<header class="shot" id="top" data-sky='["img/cielo/astronauta.webp", "img/cielo/webb.webp", "img/cielo/hubble.webp", "img/cielo/cubesats.webp", "img/cielo/caminata.webp", "img/cielo/estacion.webp", "img/cielo/hubble-paneles.webp"]'>
   <img src="img/nave.webp" alt="Nave espacial tripulada en primer plano, iluminada por el sol contra el negro del espacio" width="1920" height="1078" fetchpriority="high">
   <div class="t pad"><div class="wrap">
     <small>Product Manager AI-native · Ciudad de México</small>
@@ -237,7 +238,7 @@ footer a{text-decoration:none}
 </main>
 <footer class="pad">
   <span>© 2026 Simón Levy · Ciudad de México</span>
-  <span>Fotografías: NASA y SpaceX</span>
+  <span>Fotografías: NASA y SpaceX · Webb: NASA, ESA, CSA, STScI</span>
 </footer>
 
 <script>
@@ -250,6 +251,12 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shots=[...document.querySelectorAll('.shot:not(#top)>img')];
 let tick=false;
 const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
+const top=document.getElementById('top');
+if(top&&top.dataset.sky&&!still){const list=JSON.parse(top.dataset.sky),ims=[top.querySelector('img')];let cur=0,busy=false;
+const next=async()=>{if(busy||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
+if(!im){im=new Image();im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.width=1920;im.height=1078;im.className='off';try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[0].after(im)}
+im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
+setInterval(next,7000)}
 if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 }
 </script>

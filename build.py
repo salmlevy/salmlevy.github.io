@@ -78,7 +78,7 @@ ES = dict(
     end_h="La misión apenas empieza.",
     end_p="Si construyes producto con IA, en fintech o fuera de ella, hablemos.",
     end_alt="Paneles solares de una estación espacial sobre la curvatura de la Tierra",
-    credit="Fotografías: NASA y SpaceX",
+    credit="Fotografías: NASA y SpaceX · Webb: NASA, ESA, CSA, STScI",
     rimg=[("raptor-2016.jpg","Primer encendido de un motor Raptor en banco de pruebas, de noche, con una llama rosa y naranja","2016 · Primer encendido. Funciona, pero apenas.","SpaceX, CC0"),
           ("raptor-1.jpg","Motor Raptor de primera generación en primer plano, cubierto de cables, tubos y sensores expuestos","2020 · Raptor 1. Potente, con cada pieza a la vista.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recorte'),
           ("raptor-3.jpg","Base de un propulsor Super Heavy con sus 33 motores integrados bajo una sola estructura limpia","2026 · Raptor 3. 33 motores integrados en un solo sistema.",'SpaceX, vía NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">Ver los motores Raptor en spacex.com ↗</a>')],
@@ -170,7 +170,7 @@ EN = dict(
     end_h="The mission is just beginning.",
     end_p="If you build products with AI, in fintech or beyond, let’s talk.",
     end_alt="Space station solar arrays over the curve of the Earth",
-    credit="Photos: NASA and SpaceX",
+    credit="Photos: NASA and SpaceX · Webb: NASA, ESA, CSA, STScI",
     rimg=[("raptor-2016.jpg","First firing of a Raptor engine on a test stand at night, with a pink and orange flame","2016 · First firing. It works, barely.","SpaceX, CC0"),
           ("raptor-1.jpg","Close-up of a first-generation Raptor engine covered in exposed cables, pipes and sensors","2020 · Raptor 1. Powerful, with every part exposed.",'<a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg">Brandon De Young</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped'),
           ("raptor-3.jpg","Base of a Super Heavy booster with its 33 engines integrated under one clean structure","2026 · Raptor 3. 33 engines integrated into one system.",'SpaceX, via NASA · <a href="https://www.spacex.com/vehicles/starship/" rel="noopener">See the Raptor engines on spacex.com ↗</a>')],
@@ -239,6 +239,10 @@ WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name"
 def rel(path):
     """Prefijo relativo a la raíz para una página servida en `path`."""
     return "../" * (path.count("/") - 1)
+
+
+# Fotos que rotan en la portada después de la nave (NASA; Webb: NASA, ESA, CSA, STScI).
+SKY = ["astronauta.jpg", "webb.jpg", "hubble.jpg", "cubesats.jpg", "caminata.jpg", "estacion.jpg", "hubble-paneles.jpg"]
 
 
 def pic(name):
@@ -324,6 +328,7 @@ nav a{{min-height:44px;display:inline-flex;align-items:center}}
 #top{{align-items:center}}
 #top::after{{background:linear-gradient(90deg,#000 0,#0000 55%)}}
 #top>img{{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}}
+#top>img{{transition:opacity 1.8s ease}}#top>img.off{{opacity:0}}
 @keyframes drift{{from{{transform:scale(1)}}to{{transform:scale(1.07) translate(-1%,-1%)}}}}
 #top small{{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}}
 #top h1{{font-size:clamp(52px,8.5vw,128px)}}
@@ -332,7 +337,7 @@ nav a{{min-height:44px;display:inline-flex;align-items:center}}
 .cta a{{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #ffffffb0;text-decoration:none;font-size:15px;transition:background .25s,color .25s}}
 .cta a:hover{{background:#fff;color:#000}}
 .cta a:first-child{{background:#fff;color:#000}}
-@media(min-width:1200px){{#top>img{{left:auto;width:66%}}#top .wrap>*{{max-width:44%}}}}
+@media(min-width:1200px){{#top::after{{background:linear-gradient(90deg,#000 0,#000 40%,#0000 70%)}}#top>img{{left:auto;width:66%}}#top .wrap>*{{max-width:44%}}}}
 @media(max-width:1199px){{#top{{align-items:end}}#top>img{{inset:0 0 auto 0;height:62%;object-position:62% 45%;animation:none}}#top::after{{background:linear-gradient(transparent 30%,#000 58%)}}}}
 
 .intro p.big{{font-size:clamp(28px,3.6vw,46px);font-weight:300;line-height:1.2;max-width:24em}}
@@ -486,7 +491,7 @@ def page(t):
     nx = "".join(f'<div class="rv"><i>{k}</i><h3>{h}</h3><p>{p}</p></div>' for k, h, p in t["nx"])
     return head(t, path, ES["path"], EN["path"], t["title"], t["desc"], ld, preload=pic("nave.jpg")) + top(t, path, t["other_path"]) + f"""
 
-<header class="shot" id="top">
+<header class="shot" id="top" data-sky='{json.dumps([img("cielo/" + n) for n in SKY])}'>
   <img src="{img('nave.jpg')}" alt="{t['hero_alt']}" width="1920" height="1078" fetchpriority="high">
   <div class="t pad"><div class="wrap">
     <small>{t['hero_kicker']}</small>
@@ -564,6 +569,12 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shots=[...document.querySelectorAll('.shot:not(#top)>img')];
 let tick=false;
 const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
+const top=document.getElementById('top');
+if(top&&top.dataset.sky&&!still){const list=JSON.parse(top.dataset.sky),ims=[top.querySelector('img')];let cur=0,busy=false;
+const next=async()=>{if(busy||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
+if(!im){im=new Image();im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.width=1920;im.height=1078;im.className='off';try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[0].after(im)}
+im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
+setInterval(next,7000)}
 if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 }"""
 
@@ -618,7 +629,7 @@ def make_webp():
     except ImportError:
         print("Pillow no está instalado: se omiten las versiones WebP")
         return
-    for jpg in sorted((ROOT / "img").glob("*.jpg")):
+    for jpg in sorted((ROOT / "img").rglob("*.jpg")):
         if jpg.name == "og.jpg":
             continue
         webp = jpg.with_suffix(".webp")

@@ -9,3 +9,7 @@ Sitio personal de Simón Levy, Product Manager AI-native. Publicado en Vercel: h
 - Perfiles: suma X, Substack o YouTube a `PROFILES` para que entren en `sameAs` y en `llms.txt`.
 - Fotografías: NASA y SpaceX (NASA Image and Video Library). Raptor 2016: SpaceX, CC0 (Wikimedia Commons). Raptor 1: Brandon De Young, CC BY-SA 4.0 (Wikimedia Commons), recortada. Raptor 3: SpaceX, vía NASA.
 - Construido con Claude Code.
+
+Portada rotativa (`img/cielo/`, cada 7 s, se detiene con "reducir movimiento"): fotos de NASA de dominio público
+(iss042e283178, iss054e022823, iss072e352045, iss073e0850593, s125e009990, sts061-99-002) y la imagen
+"Cosmic Cliffs" del telescopio James Webb (NASA, ESA, CSA, STScI). Recortadas y oscurecidas a la izquierda para el contraste del texto.
