@@ -68,7 +68,7 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
 #top{align-items:center}
 #top::after{background:linear-gradient(90deg,#000 0,#0000 55%)}
 #top>img{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}
-#top>img{transition:opacity 1.8s ease}#top>img.off{opacity:0}
+[data-sky] img{transition:opacity 1.8s ease}[data-sky] img.off{opacity:0}[data-sky]:not(.shot){position:relative}[data-sky]:not(.shot) img+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
 #top small{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}
 #top h1{font-size:clamp(52px,8.5vw,128px)}
@@ -130,7 +130,7 @@ li:last-child time,li:last-child h3{color:var(--hot)}
 #ignicion h2{font-size:clamp(40px,6vw,80px);margin:10px 0 20px}
 #ignicion p{font-size:clamp(18px,1.8vw,21px);color:#e2e3e5;max-width:32em}
 
-.sat{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%;margin-bottom:clamp(40px,6vw,72px)}
+.satw{margin-bottom:clamp(40px,6vw,72px);overflow:hidden}.sat{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%}
 @media(max-width:700px){.sat{aspect-ratio:4/3}}
 .mission{font-size:clamp(22px,2.4vw,30px);font-weight:300;line-height:1.3;color:var(--dim);margin:20px 0 clamp(40px,5vw,60px);max-width:24em}
 .mission b{font-weight:300;color:var(--ink)}
@@ -204,12 +204,12 @@ footer a{text-decoration:none}
 
 <section class="pad" id="trayectoria" style="padding-bottom:clamp(80px,12vw,160px)">
   <div class="wrap split">
-    <figure><img src="../img/motor.webp" alt="Close-up of a rocket engine nozzle on a test stand at sunset" width="600" height="867" loading="lazy"></figure>
+    <figure data-sky='["../img/motor/sls-motores.webp", "../img/motor/rs25.webp"]'><img src="../img/motor.webp" alt="Close-up of a rocket engine nozzle on a test stand at sunset" width="600" height="867" loading="lazy"></figure>
     <div><h2 class="rv">Trajectory</h2><ol><li class="rv"><time>2012 – 2014</time><h3>Foundations</h3><p>Economics and a master’s in corporate finance and derivatives: learning to read risk before building.</p></li><li class="rv"><time>2013 – 2016</time><h3>Strategy at scale</h3><p>A portfolio of 180+ projects with 4 analysts; 40+ implemented and monthly board reporting on a US$35M budget.</p></li><li class="rv"><time>2016 – 2018</time><h3>First own launch</h3><p>Co-founded and ran a web and mobile telemedicine platform with an insurer as partner. 400+ patients.</p></li><li class="rv"><time>2019 – 2021</time><h3>Second flight</h3><p>Co-founded international real-estate advisory products for 20+ investors, with a wealth program of over US$2M.</p></li><li class="rv"><time>2020 – 2022</time><h3>Third flight</h3><p>Co-founded a paperless platform that cut company formation from one month to seven days. 50+ companies in six months.</p></li><li class="rv"><time>2022 – 2025</time><h3>Decisions in minutes</h3><p>Designed and launched the segment’s first automated credit decision engine, with better fraud detection.</p></li><li class="rv"><time>2025 – now</time><h3>Leading the system</h3><p>Owner of the origination and underwriting roadmap and of the credit-review P&amp;L.</p></li><li class="rv"><time>2026</time><h3>AI-native product</h3><p>Agents in production and training to build, professionalize and master them.</p></li></ol></div>
   </div>
 </section>
 
-<section class="shot" id="ignicion">
+<section class="shot" id="ignicion" data-sky='["../img/despegue/artemis-1.webp", "../img/despegue/falcon-noche.webp", "../img/despegue/artemis-plataforma.webp", "../img/despegue/crew-9.webp", "../img/despegue/artemis-humo.webp"]'>
   <img src="../img/despegue.webp" alt="Rocket lifting off at night on an intense column of fire" width="1080" height="1360" loading="lazy">
   <div class="t pad"><div class="wrap">
     <small>T-0 · December 2026</small>
@@ -220,14 +220,14 @@ footer a{text-decoration:none}
 
 <section class="sec pad" id="mision">
   <div class="wrap">
-    <img class="sat rv" src="../img/satelite.webp" alt="Close-up of a satellite over clouds, just released into orbit" width="1000" height="1250" loading="lazy">
+    <div class="satw rv" data-sky='["../img/satelite/dragon.webp", "../img/satelite/cygnus-tierra.webp", "../img/satelite/dragon-ventana.webp", "../img/satelite/cygnus-brazo.webp"]'><img class="sat" src="../img/satelite.webp" alt="Close-up of a satellite over clouds, just released into orbit" width="1000" height="1250" loading="lazy"></div>
     <h2 class="rv">Where I’m heading</h2>
     <p class="mission rv">Mission: <b>bring good decisions to more people, faster, with people and agents building together.</b></p>
     <div class="nx"><div class="rv"><i>2027</i><h3>Master agents</h3><p>Design, evaluate and run agent systems that do real work, with metrics and human control at every stage.</p></div><div class="rv"><i>Next</i><h3>Decide in real time</h3><p>Products where most decisions happen instantly, with better risk and a better experience at the same time.</p></div><div class="rv"><i>Orbit</i><h3>Lead AI-native product</h3><p>Teams where people and agents build together, and shipping 10× more is the starting point.</p></div></div>
   </div>
 </section>
 
-<section class="shot" id="contacto">
+<section class="shot" id="contacto" data-sky='["../img/orbita/aurora-verde.webp", "../img/orbita/amanecer.webp", "../img/orbita/aurora-curva.webp", "../img/orbita/horizonte.webp", "../img/orbita/aurora.webp"]'>
   <img src="../img/orbita.jpg" alt="Space station solar arrays over the curve of the Earth" width="1600" height="1067" loading="lazy">
   <div class="t pad"><div class="wrap">
     <h2>The mission is just beginning.</h2>
@@ -248,15 +248,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const shots=[...document.querySelectorAll('.shot:not(#top)>img')];
+const shots=[...document.querySelectorAll('.shot:not(#top)')];
 let tick=false;
-const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
-const top=document.getElementById('top');
-if(top&&top.dataset.sky&&!still){const list=JSON.parse(top.dataset.sky),ims=[top.querySelector('img')];let cur=0,busy=false;
-const next=async()=>{if(busy||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
-if(!im){im=new Image();im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.width=1920;im.height=1078;im.className='off';try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[0].after(im)}
-im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
-setInterval(next,7000)}
+const par=()=>{tick=false;const h=innerHeight;for(const sh of shots){const r=sh.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;for(const im of sh.querySelectorAll(':scope>img'))im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
+// Fotos que rotan: cada contenedor con data-sky cambia su foto cada 7 s, solo mientras se ve.
+if(!still)document.querySelectorAll('[data-sky]').forEach((box,k)=>{const list=JSON.parse(box.dataset.sky),base=box.querySelector('img'),ims=[base];let cur=0,busy=false,seen=false;
+const next=async()=>{if(busy||!seen||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
+if(!im){im=base.cloneNode();im.removeAttribute('fetchpriority');im.removeAttribute('loading');im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.classList.add('off');try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[ims.length-2>=0?n-1:0].after(im)}
+im.style.transform=ims[cur].style.transform;im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
+setTimeout(()=>setInterval(next,7000),k*1500)});
 if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 }
 </script>

@@ -242,7 +242,13 @@ def rel(path):
 
 
 # Fotos que rotan en la portada después de la nave (NASA; Webb: NASA, ESA, CSA, STScI).
-SKY = ["astronauta.jpg", "webb.jpg", "hubble.jpg", "cubesats.jpg", "caminata.jpg", "estacion.jpg", "hubble-paneles.jpg"]
+SKY = {
+    "cielo": ["astronauta.jpg", "webb.jpg", "hubble.jpg", "cubesats.jpg", "caminata.jpg", "estacion.jpg", "hubble-paneles.jpg"],
+    "motor": ["sls-motores.jpg", "rs25.jpg"],
+    "despegue": ["artemis-1.jpg", "falcon-noche.jpg", "artemis-plataforma.jpg", "crew-9.jpg", "artemis-humo.jpg"],
+    "satelite": ["dragon.jpg", "cygnus-tierra.jpg", "dragon-ventana.jpg", "cygnus-brazo.jpg"],
+    "orbita": ["aurora-verde.jpg", "amanecer.jpg", "aurora-curva.jpg", "horizonte.jpg", "aurora.jpg"],
+}
 
 
 def pic(name):
@@ -328,7 +334,7 @@ nav a{{min-height:44px;display:inline-flex;align-items:center}}
 #top{{align-items:center}}
 #top::after{{background:linear-gradient(90deg,#000 0,#0000 55%)}}
 #top>img{{object-position:72% 50%;animation:drift 24s ease-in-out infinite alternate}}
-#top>img{{transition:opacity 1.8s ease}}#top>img.off{{opacity:0}}
+[data-sky] img{{transition:opacity 1.8s ease}}[data-sky] img.off{{opacity:0}}[data-sky]:not(.shot){{position:relative}}[data-sky]:not(.shot) img+img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
 @keyframes drift{{from{{transform:scale(1)}}to{{transform:scale(1.07) translate(-1%,-1%)}}}}
 #top small{{color:var(--soft);font-size:16px;display:block;margin-bottom:14px}}
 #top h1{{font-size:clamp(52px,8.5vw,128px)}}
@@ -390,7 +396,7 @@ li:last-child time,li:last-child h3{{color:var(--hot)}}
 #ignicion h2{{font-size:clamp(40px,6vw,80px);margin:10px 0 20px}}
 #ignicion p{{font-size:clamp(18px,1.8vw,21px);color:#e2e3e5;max-width:32em}}
 
-.sat{{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%;margin-bottom:clamp(40px,6vw,72px)}}
+.satw{{margin-bottom:clamp(40px,6vw,72px);overflow:hidden}}.sat{{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%}}
 @media(max-width:700px){{.sat{{aspect-ratio:4/3}}}}
 .mission{{font-size:clamp(22px,2.4vw,30px);font-weight:300;line-height:1.3;color:var(--dim);margin:20px 0 clamp(40px,5vw,60px);max-width:24em}}
 .mission b{{font-weight:300;color:var(--ink)}}
@@ -482,6 +488,7 @@ def page(t):
     ]}
     pre = rel(path)
     img = lambda n: f"{pre}img/{pic(n)}"
+    sky = lambda k: json.dumps([img(f"{k}/{n}") for n in SKY[k]])
     nums = "".join(f'<div class="rv"><b>{a}</b><span>{b}</span></div>' for a, b in t["nums"])
     its = "".join(f'<article class="rv"><figure><img src="{img(ri[0])}" alt="{ri[1]}" width="800" height="1000" loading="lazy"><figcaption>{ri[2]} <small>{ri[3]}</small></figcaption></figure><i>{k}</i><h3>{h}</h3><p>{p}</p><strong>{r}</strong></article>' for (k, h, p, r), ri in zip(t["its"], t["rimg"]))
     prs = "".join(
@@ -491,7 +498,7 @@ def page(t):
     nx = "".join(f'<div class="rv"><i>{k}</i><h3>{h}</h3><p>{p}</p></div>' for k, h, p in t["nx"])
     return head(t, path, ES["path"], EN["path"], t["title"], t["desc"], ld, preload=pic("nave.jpg")) + top(t, path, t["other_path"]) + f"""
 
-<header class="shot" id="top" data-sky='{json.dumps([img("cielo/" + n) for n in SKY])}'>
+<header class="shot" id="top" data-sky='{sky("cielo")}'>
   <img src="{img('nave.jpg')}" alt="{t['hero_alt']}" width="1920" height="1078" fetchpriority="high">
   <div class="t pad"><div class="wrap">
     <small>{t['hero_kicker']}</small>
@@ -527,12 +534,12 @@ def page(t):
 
 <section class="pad" id="trayectoria" style="padding-bottom:clamp(80px,12vw,160px)">
   <div class="wrap split">
-    <figure><img src="{img('motor.jpg')}" alt="{t['motor_alt']}" width="600" height="867" loading="lazy"></figure>
+    <figure data-sky='{sky("motor")}'><img src="{img('motor.jpg')}" alt="{t['motor_alt']}" width="600" height="867" loading="lazy"></figure>
     <div><h2 class="rv">{t['tl_h']}</h2><ol>{tl}</ol></div>
   </div>
 </section>
 
-<section class="shot" id="ignicion">
+<section class="shot" id="ignicion" data-sky='{sky("despegue")}'>
   <img src="{img('despegue.jpg')}" alt="{t['t0_alt']}" width="1080" height="1360" loading="lazy">
   <div class="t pad"><div class="wrap">
     <small>{t['t0_k']}</small>
@@ -543,14 +550,14 @@ def page(t):
 
 <section class="sec pad" id="mision">
   <div class="wrap">
-    <img class="sat rv" src="{img('satelite.jpg')}" alt="{t['sat_alt']}" width="1000" height="1250" loading="lazy">
+    <div class="satw rv" data-sky='{sky("satelite")}'><img class="sat" src="{img('satelite.jpg')}" alt="{t['sat_alt']}" width="1000" height="1250" loading="lazy"></div>
     <h2 class="rv">{t['nx_h']}</h2>
     <p class="mission rv">{t['mission']}</p>
     <div class="nx">{nx}</div>
   </div>
 </section>
 
-<section class="shot" id="contacto">
+<section class="shot" id="contacto" data-sky='{sky("orbita")}'>
   <img src="{img('orbita.jpg')}" alt="{t['end_alt']}" width="1600" height="1067" loading="lazy">
   <div class="t pad"><div class="wrap">
     <h2>{t['end_h']}</h2>
@@ -566,15 +573,16 @@ PAGE_JS = """{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const shots=[...document.querySelectorAll('.shot:not(#top)>img')];
+const shots=[...document.querySelectorAll('.shot:not(#top)')];
 let tick=false;
-const par=()=>{tick=false;const h=innerHeight;for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
-const top=document.getElementById('top');
-if(top&&top.dataset.sky&&!still){const list=JSON.parse(top.dataset.sky),ims=[top.querySelector('img')];let cur=0,busy=false;
-const next=async()=>{if(busy||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
-if(!im){im=new Image();im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.width=1920;im.height=1078;im.className='off';try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[0].after(im)}
-im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
-setInterval(next,7000)}
+const par=()=>{tick=false;const h=innerHeight;for(const sh of shots){const r=sh.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const p=(r.top+r.height/2-h/2)/h;for(const im of sh.querySelectorAll(':scope>img'))im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`}};
+// Fotos que rotan: cada contenedor con data-sky cambia su foto cada 7 s, solo mientras se ve.
+if(!still)document.querySelectorAll('[data-sky]').forEach((box,k)=>{const list=JSON.parse(box.dataset.sky),base=box.querySelector('img'),ims=[base];let cur=0,busy=false,seen=false;
+const next=async()=>{if(busy||!seen||document.hidden)return;busy=true;const n=(cur+1)%(list.length+1);let im=ims[n];
+if(!im){im=base.cloneNode();im.removeAttribute('fetchpriority');im.removeAttribute('loading');im.src=list[n-1];im.alt='';im.setAttribute('aria-hidden','true');im.classList.add('off');try{await im.decode()}catch(e){busy=false;return}ims[n]=im;ims[ims.length-2>=0?n-1:0].after(im)}
+im.style.transform=ims[cur].style.transform;im.classList.remove('off');ims[cur].classList.add('off');cur=n;busy=false};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
+setTimeout(()=>setInterval(next,7000),k*1500)});
 if(!still){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 }"""
 
